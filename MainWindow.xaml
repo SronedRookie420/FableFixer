@@ -1,0 +1,1655 @@
+<Window x:Class="FableFixer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FableFixer v2.1 — Fable III PC Multiplayer, Auto Co-op Voice, Visual Fixes, ReShade, LAN, Save Editor &amp; DLC Suite (by TTT)"
+        Icon="pack://application:,,,/FableFixer.ico"
+        Width="1260"
+        Height="860"
+        MinWidth="1080"
+        MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBaseBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        StateChanged="Window_StateChanged"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#121823" />
+            <Setter Property="Foreground" Value="#F1F5F9" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2D2515" />
+                                <Setter Property="Foreground" Value="#F4CE72" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#212D40" />
+                                <Setter Property="Foreground" Value="#E6B84F" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#0F141E" />
+            <Setter Property="Foreground" Value="#F1F5F9" />
+            <Setter Property="BorderBrush" Value="#263144" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                          Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bd"
+                                                Background="#0F141E"
+                                                BorderBrush="#263144"
+                                                BorderThickness="1"
+                                                CornerRadius="6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="26" />
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M 0,0 L 4,4 L 8,0 Z"
+                                                      Fill="#E6B84F"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#E6B84F" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="10,6,30,6"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left" />
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Background="#121823"
+                                        BorderBrush="#8C6D2E"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="280"
+                                        Margin="0,2,0,0">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel IsItemsHost="True" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Slider">
+            <Setter Property="Foreground" Value="{StaticResource AccentGoldBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="IsSnapToTickEnabled" Value="True" />
+            <Setter Property="TickFrequency" Value="1" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- =================================================================
+             ROW 0: TOP BRANDING HEADER & CREATOR LINKS (TTT)
+             ================================================================= -->
+        <Border Grid.Row="0"
+                Background="{StaticResource BgHeaderBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="18,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0"
+                       Source="pack://application:,,,/FableFixer.ico"
+                       Width="38" Height="38"
+                       Margin="0,0,12,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="FableFixer"
+                                   FontSize="19.5"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource AccentGoldBrush}" />
+                        <Border Background="{StaticResource AccentGoldSoftBgBrush}"
+                                BorderBrush="{StaticResource BorderGoldBrush}"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="8,2"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtHeaderVersion"
+                                       Text="v2.1  •  by TTT"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentGoldHoverBrush}" />
+                        </Border>
+                        <Border x:Name="BadgeAdmin"
+                                Background="{StaticResource StatusGoodBgBrush}"
+                                BorderBrush="{StaticResource StatusGoodBrush}"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="8,2"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtAdminBadge"
+                                       Text="ADMIN ELEVATED"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource StatusGoodBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="All-in-One Fable III (PC) Preservation Suite — Multiplayer, Auto Co-op Voice, Unified 64-Item DLC, Visual Fixes, ReShade v6.9.1, High-Hz DXVK &amp; Save Editor"
+                               FontSize="11.5"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,2,0,0"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnRefreshAll" Content="Refresh" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" ToolTip="Re-scan Fable III install, GFWL/XLLN status, Radmin peers, saves, DLC, graphics, and audio devices." Click="BtnRefreshAll_Click" />
+                    <Button x:Name="BtnMinimizeToTray" Content="To Tray" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" ToolTip="Minimize FableFixer to the Windows System Tray (keeps Voice Controls &amp; Persistent Smart Borderless running quietly!)." Click="BtnMinimizeToTray_Click" />
+                    <Button x:Name="BtnOpenTroubleshooter" Content="Help &amp; Guide" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" ToolTip="Open the built-in Fable III Co-op, Voice, Visual Fixes, ReShade &amp; 64-Item DLC Walkthrough." Click="BtnOpenTroubleshooter_Click" />
+                    <Button x:Name="BtnDonate" Content="Donate" Style="{StaticResource LinkChipButton}" Margin="0,0,6,0" ToolTip="Support TTT via PayPal" Click="BtnDonate_Click" />
+                    <Button x:Name="BtnMoreApps" Content="More Apps" Style="{StaticResource LinkChipButton}" ToolTip="More apps by TTT on itch.io" Click="BtnMoreApps_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- =================================================================
+             ROW 1: CLICKABLE LIVE STATUS DASHBOARD (6 STATUS PILLS)
+             ================================================================= -->
+        <Border Grid.Row="1" Background="#10151F" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="16,7">
+            <UniformGrid Columns="6">
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" Margin="0,0,6,0" ToolTip="Click to open Tab 1 (Game Install &amp; System)" Tag="0" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeGame" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotGame" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="1. GAME INSTALL" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeGame" Text="Scanning..." FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" Margin="0,0,6,0" ToolTip="Click to open Active Multiplayer Mode (Tab 2 GFWL or Tab 7 XLLN LAN)" Tag="1" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeGfwl" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotGfwl" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="2. ACTIVE MODE" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeGfwl" Text="Scanning..." FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" Margin="0,0,6,0" ToolTip="Click to open Tab 2 (Win7 + Admin Compatibility Flags)" Tag="1" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeCompat" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotCompat" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="3. COMPAT FLAGS" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeCompat" Text="Scanning..." FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" Margin="0,0,6,0" ToolTip="Click to open Tab 3 (Profiles &amp; Save Backups)" Tag="2" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeSaves" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotSaves" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="4. SAVE BACKUP" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeSaves" Text="Scanning..." FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" Margin="0,0,6,0" ToolTip="Click to open Tab 4 (Xbox Live &amp; Active Hex XUID)" Tag="3" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeXuid" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotXuid" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="5. ACTIVE XUID" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeXuid" Text="Not Set" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Style="{StaticResource StatusBadgeButtonStyle}" ToolTip="Click to open Tab 5 (Unified 64-Item Multiplayer DLC)" Tag="4" Click="BtnStatusBadge_Click">
+                    <Border x:Name="BadgeDlc" Background="{StaticResource StatusMutedBgBrush}" BorderBrush="{StaticResource StatusMutedBrush}" BorderThickness="1" CornerRadius="7" Padding="9,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="DotDlc" Width="8" Height="8" Fill="{StaticResource StatusMutedBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <StackPanel>
+                                <TextBlock Text="6. UNIFIED DLC" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="TxtBadgeDlc" Text="Scanning..." FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!-- =================================================================
+             ROW 2: SMART GUIDED 1-CLICK EXPRESS WIZARD BAR + LIVE PROGRESS
+             ================================================================= -->
+        <Border Grid.Row="2" Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderGoldBrush}" BorderThickness="0,0,0,1" Padding="16,9">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnExpressFixAll"
+                                Content="1-Click Express Fix All"
+                                Style="{StaticResource PrimaryGoldButton}"
+                                FontSize="13"
+                                Padding="18,8"
+                                ToolTip="Opens the Smart Guided Express Wizard! Choose Official Games for Windows LIVE (Online Co-op) OR LAN / Wi-Fi / Radmin VPN / Offline (XLiveLessNess v1.6.2.1), configure your XUID/Profile cleanly, install all 64 Unified DLCs (auto-linked into XLLN too!), and leave Graphics untouched (customize anytime on Tab 6)."
+                                Click="BtnExpressFixAll_Click" />
+                        <Button x:Name="BtnCancelOperation" Content="Cancel" Style="{StaticResource DangerButton}" Margin="8,0,0,0" Visibility="Collapsed" Click="BtnCancelOperation_Click" />
+                    </StackPanel>
+
+                    <Grid Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                            <CheckBox x:Name="ChkExpressSkipDlc" Content="Skip DLC (Vanilla)" Margin="0,0,14,0" ToolTip="Leave Fable III vanilla without the 64 Unified DLC items." Checked="ChkSkipDlc_Changed" Unchecked="ChkSkipDlc_Changed" />
+                            <CheckBox x:Name="ChkExpressApplyLaa" Content="4GB LAA Patch" Margin="0,0,14,0" ToolTip="Optional reversible 4GB Large Address Aware patch for Fable3.exe." Checked="ChkExpressOption_Changed" Unchecked="ChkExpressOption_Changed" />
+                            <CheckBox x:Name="ChkExpressFirewall" Content="Co-op Firewall" IsChecked="True" Margin="0,0,14,0" ToolTip="Automatically add Windows Defender Firewall rules for co-op multiplayer." Checked="ChkExpressOption_Changed" Unchecked="ChkExpressOption_Changed" />
+                        </WrapPanel>
+                        <TextBlock x:Name="TxtExpressHint"
+                                   Grid.Column="1"
+                                   Text="Smart Guided Wizard: Official GFWL Online OR LAN / Radmin VPN + All 64 DLCs  •  Graphics stay untouched (Tab 6)"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Right"
+                                   TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,7,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar x:Name="ProgressMain" Grid.Column="0" Minimum="0" Maximum="100" Value="0" Height="6" VerticalAlignment="Center" />
+                    <TextBlock x:Name="TxtProgressStatus" Grid.Column="1" Text="Ready." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- =================================================================
+             ROW 3: CLEAN, COMMERCIAL-GRADE TABS (1..8)
+             ================================================================= -->
+        <TabControl x:Name="MainTabControl" Grid.Row="3">
+
+            <!-- =============================================================
+                 TAB 1: GAME & SYSTEM
+                 ============================================================= -->
+            <TabItem Header="1. Game">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border x:Name="BannerXllnActive" Style="{StaticResource InfoBannerStyle}" Margin="0,0,0,12" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <TextBlock Text="LEGACY / LAN CO-OP MODE ACTIVE (XLIVELESSNESS v1.6.2.1)" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource StatusInfoBrush}" />
+                                    <TextBlock Text="XLiveLessNess (xlive.dll) is active for Home LAN / Wi-Fi / Radmin VPN / Offline play. Switch back to Official GFWL anytime in 1 click." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Tab 7 (LAN)" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnJumpToLanTab_Click" />
+                                    <Button Content="Switch to Official GFWL" Style="{StaticResource DangerButton}" Click="BtnSwitchToRealGfwl_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="BannerFakeXlive" Style="{StaticResource DangerBannerStyle}" Margin="0,0,0,12" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <TextBlock Text="BLOCKING OFFLINE XLIVE.DLL DETECTED IN GAME FOLDER!" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource StatusErrorBrush}" />
+                                    <TextBlock Text="An unrecognized local offline xlive.dll blocks Official Games for Windows LIVE online co-op sign-in. Quarantine it safely to restore online play." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button x:Name="BtnQuarantineXlive" Grid.Column="1" Content="Quarantine Fake xlive.dll" Style="{StaticResource DangerButton}" VerticalAlignment="Center" Click="BtnQuarantineXlive_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Fable III Installation Directory &amp; Edition" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock x:Name="TxtDetectionSource" Text="Auto-scanning Steam libraries, Windows Registry, and common drives..." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button x:Name="BtnRestoreXlive" Grid.Column="1" Content="Restore Quarantined xlive.dll" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" VerticalAlignment="Center" Visibility="Collapsed" Click="BtnRestoreXlive_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,4,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtGameFolder" Grid.Column="0" IsReadOnly="True" Margin="0,0,8,0" />
+                                    <Button x:Name="BtnAutoDetectGame" Grid.Column="1" Content="Auto-Detect" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" ToolTip="Scan Steam libraries, Windows Registry, and local drives for Fable3.exe." Click="BtnAutoDetectGame_Click" />
+                                    <Button x:Name="BtnBrowseGameFolder" Grid.Column="2" Content="Browse Folder..." Style="{StaticResource SecondaryButton}" ToolTip="Manually pick the folder containing Fable3.exe." Click="BtnBrowseGameFolder_Click" />
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <WrapPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,18,0">
+                                        <RadioButton x:Name="RadEditionSteam" Content="Steam Edition" Margin="0,0,16,0" IsChecked="True" Checked="RadEdition_Checked" />
+                                        <RadioButton x:Name="RadEditionRetail" Content="Retail Disc" Margin="0,0,16,0" Checked="RadEdition_Checked" />
+                                        <RadioButton x:Name="RadEditionOther" Content="Custom / Legacy &amp; LAN" Checked="RadEdition_Checked" />
+                                    </WrapPanel>
+                                    <TextBlock x:Name="TxtExeSummary" Grid.Column="1" Text="Waiting for scan..." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <TextBlock Text="System Runtimes &amp; Multiplayer Firewall" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" Margin="0,0,0,6" />
+                                    <WrapPanel>
+                                        <TextBlock x:Name="TxtDx9Status" Text="DirectX 9 Runtime: Checking..." FontSize="12" Margin="0,0,18,4" />
+                                        <TextBlock x:Name="TxtVcRedistStatus" Text="VC++ 2010 x86: Checking..." FontSize="12" Margin="0,0,18,4" />
+                                        <TextBlock x:Name="TxtFirewallStatus" Text="Windows Firewall Co-op Rules: Checking..." FontSize="12" Margin="0,0,0,4" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <Button x:Name="BtnApplyFirewall" Grid.Column="1" Content="Configure Co-op Firewall (UDP 88 / 3074)" Style="{StaticResource SuccessButton}" VerticalAlignment="Center" ToolTip="Opens Windows Defender Firewall rules for Fable3.exe, FableLauncher.exe, and Xbox Live ports UDP 88 &amp; TCP/UDP 3074." Click="BtnApplyFirewall_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Advanced Game Options &amp; Edition Notes" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Optional 4GB Large Address Aware (LAA) patch &amp; GFWL Key / Legacy Mode guidance" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+                            <StackPanel>
+                                <Border Style="{StaticResource SubCardBorderStyle}" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                            <TextBlock Text="Optional 4GB / Large Address Aware (LAA) Patch" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                            <TextBlock Text="Allows 32-bit Fable3.exe to access up to 4 GB RAM on 64-bit Windows, reducing out-of-memory crashes in dense cities. Automatically backs up Fable3.exe.laa.bak." TextWrapping="Wrap" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3,0,5" />
+                                            <TextBlock x:Name="TxtLaaStatus" Text="Status: Checking..." FontSize="12" FontWeight="SemiBold" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="BtnApplyLaa" Content="Apply 4GB LAA" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnApplyLaa_Click" />
+                                            <Button x:Name="BtnRevertLaa" Content="Revert Backup" Style="{StaticResource SecondaryButton}" Click="BtnRevertLaa_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource InfoBannerStyle}">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtEditionGuidance" TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="{StaticResource TextPrimaryBrush}" />
+                                        <StackPanel x:Name="PanelLegacyJump" Orientation="Horizontal" Margin="0,10,0,0" Visibility="Collapsed">
+                                            <Button Content="Open Tab 7 — Legacy / Offline &amp; Multi-PC LAN / Radmin VPN Setup" Style="{StaticResource SuccessButton}" Click="BtnJumpToLanTab_Click" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 2: GFWL, COMPATIBILITY & DUAL-ENGINE CO-OP VOICE
+                 ============================================================= -->
+            <TabItem Header="2. GFWL &amp; Voice">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.25*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock Text="Games for Windows LIVE (v3.5.95.0)" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                    <TextBlock x:Name="TxtGfwlStatusSummary" Text="Scanning installed GFWL components..." FontSize="12.5" FontWeight="SemiBold" Margin="0,5,0,3" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtGfwlEntriesList" Text="" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                    <WrapPanel>
+                                        <Button x:Name="BtnCleanReinstallGfwl" Content="Auto-Clean &amp; Install GFWL v3.5.95.0" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnCleanReinstallGfwl_Click" />
+                                        <Button x:Name="BtnOpenPcGamingWiki" Content="PCGamingWiki Page" Style="{StaticResource SecondaryButton}" Click="BtnOpenPcGamingWiki_Click" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Win7 Compatibility &amp; Admin Mode" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                    <TextBlock x:Name="TxtCompatLauncherStatus" Text="FableLauncher.exe: Checking..." FontSize="12" Margin="0,6,0,3" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtCompatFable3Status" Text="Fable3.exe: Checking..." FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap" />
+                                    <Button x:Name="BtnApplyCompatFlags" Content="Apply &amp; Verify Win7 + Admin Flags" Style="{StaticResource SuccessButton}" HorizontalAlignment="Left" Click="BtnApplyCompatFlags_Click" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Dual-Engine Co-op Voice + Native GFWL Repair -->
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Co-op Voice Chat (Choose 1 Engine — Real Mute &amp; Push-to-Talk Work On Both!)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock Text="Pick either FableFixer Auto Co-op Voice (zero double-voice, app-only Mute/PTT) OR Built-In Game Voice (XLLN/GFWL with live hardware mic Mute &amp; PTT)." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button x:Name="BtnRefreshVoiceDevices" Grid.Column="1" Content="Refresh Audio" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" VerticalAlignment="Center" Click="BtnRefreshVoiceDevices_Click" />
+                                </Grid>
+
+                                <!-- Layer A: Native GFWL Voice Repair -->
+                                <Border Style="{StaticResource SubCardBorderStyle}" Margin="0,6,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="Layer A — Native GFWL In-Game Voice Diagnostics &amp; Repair" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource StatusInfoBrush}" />
+                                        <TextBlock x:Name="TxtNativeVoiceStatus" Text="Scanning Windows microphone permissions, audio endpoints &amp; Xbox Live ports..." FontSize="11.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="BtnRepairNativeVoice" Content="Fix Win11 Mic Privacy &amp; Voice Firewall" Style="{StaticResource SuccessButton}" Padding="12,6" FontSize="12" Margin="0,0,8,4" Click="BtnRepairNativeVoice_Click" />
+                                            <Button Content="Recording Devices (mmsys.cpl)" Style="{StaticResource SecondaryButton}" Padding="11,6" FontSize="11.5" Margin="0,0,8,4" ToolTip="Set your physical headset mic as 'Default Communications Device' at 16-bit 44.1/48 kHz for native GFWL voice." Click="BtnOpenRecordingDevices_Click" />
+                                            <Button Content="Xbox Voice Privacy Checklist &amp; Link" Style="{StaticResource SecondaryButton}" Padding="11,6" FontSize="11.5" Margin="0,0,8,4" ToolTip="Shows the exact 4 Xbox Privacy settings to set to Allow/Everybody and opens account.xbox.com/settings." Click="BtnOpenXboxPrivacy_Click" />
+                                            <Button Content="Win11 Mic Settings" Style="{StaticResource SecondaryButton}" Padding="11,6" FontSize="11.5" Margin="0,0,0,4" ToolTip="Opens Windows 11 Microphone Privacy Settings directly." Click="BtnOpenMicPrivacy_Click" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Layer B: Unified Voice Engine Controls -->
+                                <Border Background="#121A27" BorderBrush="{StaticResource BorderGoldBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                                    <StackPanel>
+                                        <!-- Clean 2-Option Voice Engine Selector -->
+                                        <Border Background="#0E1420" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,10">
+                                            <WrapPanel VerticalAlignment="Center">
+                                                <TextBlock Text="Voice Engine:" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                                <RadioButton x:Name="RadVoiceEngineApp"
+                                                             GroupName="VoiceEngineChoice"
+                                                             Content="FableFixer Auto Co-op Voice (App-Only Mute &amp; PTT — Recommended)"
+                                                             IsChecked="True"
+                                                             Margin="0,0,18,0"
+                                                             ToolTip="Uses FableFixer's own UDP 27960 voice chat (48/44.1/16 kHz) and silences XLLN's built-in open mic (vol=0, XHV=1 safe). Discord stays unaffected!"
+                                                             Checked="VoiceEngine_Changed" />
+                                                <RadioButton x:Name="RadVoiceEngineGame"
+                                                             GroupName="VoiceEngineChoice"
+                                                             Content="Built-In Game Voice (XLLN / GFWL — Live Mic Mute &amp; PTT)"
+                                                             ToolTip="Uses Fable III's built-in XLLN / GFWL voice and lets FableFixer's Mute, Push-to-Talk, Noise Gate &amp; Tray controls gate your Windows mic endpoint live (auto-restored on Stop/Exit)."
+                                                             Checked="VoiceEngine_Changed" />
+                                            </WrapPanel>
+                                        </Border>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="TxtVoiceEngineHeader" Text="Layer B — FableFixer Auto Co-op Voice (Runs Quietly in System Tray)" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGoldHoverBrush}" TextWrapping="Wrap" />
+                                                <TextBlock x:Name="TxtVoiceSessionStatus" Text="Standby — Choose your Voice Engine above and click Start!" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button x:Name="BtnVoiceToggleAuto" Content="Start Auto Co-op Voice" Style="{StaticResource SuccessButton}" Padding="16,8" FontSize="12.5" Margin="0,0,7,0" Click="BtnVoiceToggleAuto_Click" />
+                                                <Button x:Name="BtnVoiceMicTest" Content="Test Mic" Style="{StaticResource SecondaryButton}" Padding="11,7" Margin="0,0,7,0" ToolTip="Hear your own microphone locally to verify PTT / Noise Gate &amp; headset volume." Click="BtnVoiceMicTest_Click" />
+                                                <Button x:Name="BtnVoiceMute" Content="Mute" Style="{StaticResource SecondaryButton}" Padding="11,7" IsEnabled="False" Click="BtnVoiceMute_Click" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Text="Input Microphone:" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                                                <ComboBox x:Name="CmbVoiceInputDevice" SelectionChanged="VoiceSetting_Changed" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                                <TextBlock Text="Output Headset / Speakers:" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                                                <ComboBox x:Name="CmbVoiceOutputDevice" SelectionChanged="VoiceSetting_Changed" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="135" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                                                <RadioButton x:Name="RadVoicePtt" Content="Push-to-Talk:" IsChecked="True" Margin="0,0,10,0" Checked="VoiceMode_Changed" />
+                                                <RadioButton x:Name="RadVoiceOpenMic" Content="Open Mic" Margin="0,0,6,0" Checked="VoiceMode_Changed" />
+                                            </StackPanel>
+
+                                            <ComboBox x:Name="CmbVoicePttKey" Grid.Column="1" Margin="0,0,12,0" SelectionChanged="VoiceSetting_Changed">
+                                                <ComboBoxItem Content="Key: V" Tag="V" />
+                                                <ComboBoxItem Content="Key: Caps Lock" Tag="CapsLock" />
+                                                <ComboBoxItem Content="Key: Left Alt" Tag="LeftAlt" />
+                                                <ComboBoxItem Content="Mouse 4 (Back)" Tag="MouseXButton1" />
+                                                <ComboBoxItem Content="Mouse 5 (Fwd)" Tag="MouseXButton2" />
+                                            </ComboBox>
+
+                                            <StackPanel Grid.Column="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <Grid>
+                                                    <TextBlock Text="Noise Gate" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                                    <TextBlock x:Name="TxtVoiceGateVal" Text="8%" FontSize="11" FontFamily="Consolas" Foreground="{StaticResource AccentGoldBrush}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                                <Slider x:Name="SldVoiceNoiseGate" Minimum="0" Maximum="60" Value="8" ValueChanged="SldVoiceNoiseGate_ValueChanged" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                                <Grid>
+                                                    <TextBlock Text="Partner Volume" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                                    <TextBlock x:Name="TxtVoiceVolVal" Text="100%" FontSize="11" FontFamily="Consolas" Foreground="{StaticResource AccentGoldBrush}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                                <Slider x:Name="SldVoiceOutputVolume" Minimum="20" Maximum="200" Value="100" ValueChanged="SldVoiceOutputVolume_ValueChanged" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Mic Level:" FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <ProgressBar x:Name="PbVoiceMicLevel" Grid.Column="1" Minimum="0" Maximum="100" Value="0" Height="7" Foreground="{StaticResource StatusGoodBrush}" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="TxtVoiceTxBadge" Grid.Column="2" Text="IDLE" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                        </Grid>
+
+                                        <WrapPanel Margin="0,2,0,8">
+                                            <CheckBox x:Name="ChkMinimizeToTray" Content="Minimize FableFixer to System Tray (keeps Voice Controls &amp; Smart Borderless active in background)" IsChecked="True" Margin="0,0,18,0" Checked="VoiceCheckOption_Changed" Unchecked="VoiceCheckOption_Changed" />
+                                            <CheckBox x:Name="ChkVoiceAutoStart" Content="Auto-start selected Voice Engine when FableFixer opens" Checked="VoiceCheckOption_Changed" Unchecked="VoiceCheckOption_Changed" />
+                                        </WrapPanel>
+
+                                        <Expander IsExpanded="False" Padding="12,10">
+                                            <Expander.Header>
+                                                <TextBlock Text="Optional Manual Direct IP Override &amp; UDP Port (For FableFixer Auto Co-op Voice)" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </Expander.Header>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="85" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox x:Name="TxtVoiceRemoteIp" Grid.Column="0" Margin="0,0,8,0" ToolTip="Optional friend IPv4 (e.g. 26.x.x.x or public IP) to add directly into the live Auto Voice pool." TextChanged="VoiceTextSetting_Changed" />
+                                                <TextBox x:Name="TxtVoicePort" Grid.Column="1" Text="27960" Margin="0,0,8,0" ToolTip="Auto Co-op Voice UDP Port (default 27960)" TextChanged="VoiceTextSetting_Changed" />
+                                                <Button x:Name="BtnVoiceAddDirectPeer" Grid.Column="2" Content="Add Direct Peer" Style="{StaticResource SecondaryButton}" Padding="12,6" Click="BtnVoiceAddDirectPeer_Click" />
+                                            </Grid>
+                                        </Expander>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Advanced / Manual GFWL Installer &amp; Cleanup" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Drag &amp; drop local GFWL .zip/.msi/.exe or uninstall existing GFWL" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+                            <Border x:Name="BorderGfwlDropZone" Style="{StaticResource SubCardBorderStyle}" AllowDrop="True" DragOver="BorderGfwlDropZone_DragOver" Drop="BorderGfwlDropZone_Drop">
+                                <StackPanel>
+                                    <TextBlock Text="Drop or Browse Local GFWL Archive / Installer (.zip, xliveredist.msi, gfwlivesetup.exe)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,8" />
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtManualGfwlPath" Grid.Column="0" IsReadOnly="True" Margin="0,0,8,0" />
+                                        <Button x:Name="BtnBrowseManualGfwl" Grid.Column="1" Content="Browse File..." Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnBrowseManualGfwl_Click" />
+                                        <Button x:Name="BtnInstallManualGfwl" Grid.Column="2" Content="Clean &amp; Install Local GFWL" Style="{StaticResource SuccessButton}" Click="BtnInstallManualGfwl_Click" />
+                                    </Grid>
+                                    <Button x:Name="BtnUninstallGfwlOnly" Content="Uninstall Existing GFWL Packages Only" Style="{StaticResource DangerButton}" HorizontalAlignment="Left" Click="BtnUninstallGfwlOnly_Click" />
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 3: PROFILES & SAVES
+                 ============================================================= -->
+            <TabItem Header="3. Profiles &amp; Saves">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Active Launcher Profile (Switch Between Official GFWL &amp; XLLN / LAN in 1 Click)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock Text="Both your Official GFWL &amp; XLLN/Radmin .LIC files stay active side-by-side permanently so switching modes never breaks DLC." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,10" TextWrapping="Wrap" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border x:Name="CardProfileGfwl" Grid.Column="0" Style="{StaticResource SubCardBorderStyle}" BorderThickness="1.5" Margin="0,0,6,0">
+                                        <StackPanel>
+                                            <TextBlock Text="PROFILE 1: Official GFWL Online (Microsoft Account)" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                            <TextBlock x:Name="TxtProfileCardGfwlInfo" Text="Scanning..." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="18" Margin="0,5,0,9" />
+                                            <Button x:Name="BtnActivateGfwlProfile" Content="Activate Official GFWL Profile" Style="{StaticResource SuccessButton}" HorizontalAlignment="Left" Click="BtnActivateGfwlProfile_Click" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border x:Name="CardProfileXlln" Grid.Column="1" Style="{StaticResource SubCardBorderStyle}" BorderThickness="1.5" Margin="6,0,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="PROFILE 2: XLLN / LAN Local (Wi-Fi / Radmin VPN / Offline)" FontWeight="Bold" FontSize="13" Foreground="{StaticResource StatusInfoBrush}" />
+                                            <TextBlock x:Name="TxtProfileCardXllnInfo" Text="Scanning..." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="18" Margin="0,5,0,9" />
+                                            <WrapPanel>
+                                                <Button x:Name="BtnActivateXllnProfile" Content="Activate XLLN / LAN Profile" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnActivateXllnProfile_Click" />
+                                                <Button x:Name="BtnSyncDetectedXllnXuid" Content="Sync XLLN XUID" Style="{StaticResource SecondaryButton}" ToolTip="Syncs XLLN's save folder XUID side-by-side with Official GFWL across all DLC .LICs." Click="BtnSyncDetectedXllnXuid_Click" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Detected Save Profiles &amp; 1-Click Backup" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock x:Name="TxtSavesFolderPath" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Name="BtnOpenSavesTab" Content="Open Saves Folder" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" VerticalAlignment="Center" Click="BtnOpenSavesFolder_Click" />
+                                </Grid>
+
+                                <TextBlock x:Name="TxtSavesSummary" Text="Scanning saves folder..." FontSize="12" Margin="0,2,0,8" TextWrapping="Wrap" />
+                                <ListBox x:Name="LstDetectedProfiles" Height="110" DisplayMemberPath="DisplayLabel" Margin="0,0,0,10" />
+
+                                <WrapPanel>
+                                    <Button x:Name="BtnBackupSelectedProfile" Content="Backup Selected Profile (.zip)" Style="{StaticResource SuccessButton}" Margin="0,0,8,4" Click="BtnBackupSelectedProfile_Click" />
+                                    <Button x:Name="BtnBackupSaves" Content="Backup ALL Profiles (.zip)" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnBackupSaves_Click" />
+                                    <Button x:Name="BtnAssignProfileGfwl" Content="Tag Official GFWL" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnAssignProfileGfwl_Click" />
+                                    <Button x:Name="BtnAssignProfileXlln" Content="Tag XLLN / LAN" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnAssignProfileXlln_Click" />
+                                    <Button x:Name="BtnRenameProfileLabel" Content="Rename..." Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnRenameProfileLabel_Click" />
+                                    <Button x:Name="BtnOpenSelectedProfileFolder" Content="Open Folder" Style="{StaticResource SecondaryButton}" Margin="0,0,0,4" Click="BtnOpenSelectedProfileFolder_Click" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Backup Restore &amp; Cross-Profile Save Transfer" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Restore profile-labeled backups or copy saves between profiles (with encryption checks)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Stored Backups (Single-Profile &amp; Full Archives)" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" x:Name="BtnOpenBackupsFolder" Content="Open Backups Folder" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Click="BtnOpenBackupsFolder_Click" />
+                                </Grid>
+
+                                <ListBox x:Name="LstSaveBackups" Height="130" DisplayMemberPath="DisplayLabel" Margin="0,0,0,10" />
+
+                                <WrapPanel Margin="0,0,0,14">
+                                    <Button x:Name="BtnRestoreSelectedBackup" Content="Restore Selected Backup" Style="{StaticResource SuccessButton}" Margin="0,0,8,4" Click="BtnRestoreSelectedBackup_Click" />
+                                    <Button x:Name="BtnRestoreToSelectedProfile" Content="Restore Into Highlighted Profile Above" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnRestoreToSelectedProfile_Click" />
+                                    <Button x:Name="BtnRestoreCustomZip" Content="Restore Other .zip..." Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnRestoreCustomZip_Click" />
+                                    <Button x:Name="BtnDeleteSelectedBackup" Content="Delete Backup" Style="{StaticResource DangerButton}" Margin="0,0,0,4" Click="BtnDeleteSelectedBackup_Click" />
+                                </WrapPanel>
+
+                                <Border Style="{StaticResource SubCardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="Copy Saves Between Profiles (With Live Encryption Check &amp; Auto Pre-Transfer Backups)" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                        <TextBlock Text="Official GFWL uses Windows DPAPI encryption while XLLN uses unencrypted zlib — FableFixer checks encryption and warns before any cross-format copy." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="BtnCopyGfwlToXlln" Content="Copy Official GFWL → XLLN / LAN" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnCopyGfwlToXlln_Click" />
+                                            <Button x:Name="BtnCopyXllnToGfwl" Content="Copy XLLN / LAN → Official GFWL" Style="{StaticResource SecondaryButton}" Click="BtnCopyXllnToGfwl_Click" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 4: XBOX LIVE & HEX XUID
+                 ============================================================= -->
+            <TabItem Header="4. Xbox &amp; XUID">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Step 4A — Find Your Xbox Live Hex XUID (Auto-Lookup OR 1-Click Web Tools)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock Text="Enter your Xbox Gamertag to auto-lookup your 16-character Hex XUID, scan local PC profiles, or grab it in 10 seconds from either web tool below." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,10" />
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtGamertag" Grid.Column="0" Margin="0,0,8,0" ToolTip="Enter your Xbox Live Gamertag (NOT your XUID)" TextChanged="TxtGamertag_TextChanged" />
+                                    <Button x:Name="BtnLookupXuid" Grid.Column="1" Content="Auto-Lookup Hex XUID" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnLookupXuid_Click" />
+                                    <Button x:Name="BtnScanLocalXuid" Grid.Column="2" Content="Scan Local PC Profiles" Style="{StaticResource SecondaryButton}" Click="BtnScanLocalXuid_Click" />
+                                </Grid>
+
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="1-Click Web Finders (Decimal auto-converts to Hex):  " VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,6,0" />
+                                    <Button x:Name="BtnOpenCxkes" Content="cxkes.me/xbox/xuid" Style="{StaticResource LinkChipButton}" Margin="0,0,8,0" Click="BtnOpenCxkes_Click" />
+                                    <Button x:Name="BtnOpenMcProfile" Content="mcprofile.io Finder" Style="{StaticResource LinkChipButton}" Click="BtnOpenMcProfile_Click" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Step 4B — Verify, Save &amp; Sync Your Hex XUID to ALL DLC .LIC Files" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock Text="Paste your 16-character Hex XUID (starts with 00090...) OR a 16-digit Decimal XUID. Both Official GFWL &amp; XLLN .LIC files stay synced side-by-side permanently." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,10" />
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtHexXuid" Grid.Column="0" FontFamily="Consolas" FontSize="14" FontWeight="Bold" MaxLength="24" Margin="0,0,8,0" TextChanged="TxtHexXuid_TextChanged" />
+                                    <Button x:Name="BtnVerifySaveXuid" Grid.Column="1" Content="Verify &amp; Save XUID" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnVerifySaveXuid_Click" />
+                                    <Button x:Name="BtnReapplyXuidLic" Grid.Column="2" Content="Sync ALL DLC .LIC Files" Style="{StaticResource SecondaryButton}" Click="BtnReapplyXuidLic_Click" />
+                                </Grid>
+
+                                <TextBlock x:Name="TxtXuidValidation" Text="Enter or look up your 16-character Xbox Live Hex XUID." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource InfoBannerStyle}">
+                            <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" LineHeight="18">
+                                <Bold Foreground="{StaticResource StatusInfoBrush}">GFWL Sign-In Tip:</Bold> Launch Fable III and press <Bold>HOME</Bold> to open the GFWL overlay. If your Microsoft account uses 2-Step Verification or a password longer than 16 characters, generate a 16-character <Bold>Microsoft App Password</Bold> (see Help &amp; Guide).
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 5: UNIFIED 64-ITEM MULTIPLAYER DLC
+                 ============================================================= -->
+            <TabItem Header="5. DLC (64 Items)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource InfoBannerStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <TextBlock Text="UNIFIED 64-ITEM MULTIPLAYER DLC — 100% NEW-GAME SAFE, EXACT-ONCE &amp; CO-OP PARITY" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource StatusInfoBrush}" />
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3,0,0" LineHeight="18">
+                                        Installs all 3 core packs, <Bold>New-Game Safe Coin Golf Weapons</Bold> (fixes QU000_RoadToRule so Brand-New Games wake up cleanly with zero intro bugs and strictly 1 copy per weapon), Traitor's Keep Crash Fixes, Dual-Profile .LIC licenses, and automatic <Bold>XLLN 0-byte DLC junction</Bold> linking!
+                                    </TextBlock>
+                                </StackPanel>
+                                <CheckBox x:Name="ChkSkipDlcTab" Grid.Column="1" Content="Skip DLC (Vanilla Co-op)" VerticalAlignment="Center" Checked="ChkSkipDlc_Changed" Unchecked="ChkSkipDlc_Changed" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Install or Repair All 64 Unified DLCs" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                    <TextBlock Text="One click installs everything in strict order, patches QU000_RoadToRule &amp; Coin Golf in-place, deduplicates XMB entries, syncs BOTH Official GFWL &amp; XLLN .LICs, and links XLiveLessNess\dlc\4D53090A automatically." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button x:Name="BtnInstallAllDlc" Grid.Column="1" Content="Install / Repair All 64 DLCs" Style="{StaticResource SuccessButton}" FontSize="13.5" Padding="20,10" VerticalAlignment="Center" Click="BtnInstallAllDlc_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Live 64-Item DLC &amp; Extras Scanner" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" x:Name="TxtEmbeddedResourcesInfo" FontSize="11.5" Foreground="{StaticResource StatusGoodBrush}" VerticalAlignment="Center" />
+                                </Grid>
+
+                                <TextBlock x:Name="TxtDlcTargetPath" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                                <UniformGrid Columns="2">
+                                    <TextBlock x:Name="TxtScanInquisitor" Text="• 1. Inquisitor's Pack: Checking..." FontSize="12" Margin="0,0,8,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanUniversalLic" Text="• 4a. FFFFFFFFFFFFFFFF.LIC: Checking..." FontSize="12" Margin="8,0,0,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanUnderstone" Text="• 2. Understone Quest Pack: Checking..." FontSize="12" Margin="0,0,8,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanUserLic" Text="• 4b. Personal &lt;HEX_XUID&gt;.LIC: Checking..." FontSize="12" Margin="8,0,0,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanTraitorsKeep" Text="• 3. Traitor's Keep: Checking..." FontSize="12" Margin="0,0,8,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanDlc2Dat" Text="• 5. XML *.bnk.dat Masks: Checking..." FontSize="12" Margin="8,0,0,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanXmb" Text="• 6. package_collection_info.xmb: Checking..." FontSize="12" Margin="0,0,8,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanCoinGolf" Text="• 7. Coin Golf Weapons: Checking..." FontSize="12" Margin="8,0,0,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanTkFixes" Text="• 8. Traitor's Keep Crash Fixes: Checking..." FontSize="12" Margin="0,0,8,4" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TxtScanScriptInjector" Text="• 9. ScriptInjector (Optional): Checking..." FontSize="12" Margin="8,0,0,4" TextWrapping="Wrap" />
+                                    <TextBlock Text="• 10. Hunter's Lodge Player Home: Built Into PC Base Game ✓" FontSize="12" Foreground="{StaticResource StatusGoodBrush}" Margin="0,0,8,0" />
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Advanced / Manual DLC Options &amp; Offline Import" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Manual .cab/.zip/.lic/.xmb import, patch-only repair, duplicate cleanup &amp; remove DLC" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+
+                            <StackPanel>
+                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,12">
+                                    <Button x:Name="BtnPatchDlcOnly" Content="Re-Apply Licenses, Masks &amp; XMB Only" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" Click="BtnPatchDlcOnly_Click" />
+                                    <Button x:Name="BtnAutoCleanDuplicateDlc" Content="Clean Duplicate Files &amp; XMB" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" Click="BtnAutoCleanDuplicateDlc_Click" />
+                                    <Button x:Name="BtnFinalizeCoinGolfPhase2" Content="Swap Coin Golf Phase 2 Bank" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" Click="BtnFinalizeCoinGolfPhase2_Click" />
+                                    <Button x:Name="BtnRemoveDlc" Content="Remove Installed DLC" Style="{StaticResource DangerButton}" Margin="0,0,12,6" Click="BtnRemoveDlc_Click" />
+                                    <CheckBox x:Name="ChkForceRedownloadDlc" Content="Force Re-Download All" Margin="0,0,0,6" />
+                                </WrapPanel>
+
+                                <Border x:Name="BorderDlcDropZone" Style="{StaticResource SubCardBorderStyle}" AllowDrop="True" DragOver="BorderDlcDropZone_DragOver" Drop="BorderDlcDropZone_Drop">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Manual Offline Fallback — Browse or Drag &amp; Drop .cab / .zip / .7z / .lic / .xmb Files Here" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" VerticalAlignment="Center" />
+                                            <Button Grid.Column="1" x:Name="BtnClearManualDlc" Content="Clear Paths" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Click="BtnClearManualDlc_Click" />
+                                        </Grid>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="215" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="1. Inquisitor's Pack (.cab):" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualInqCab" Grid.Row="0" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseInqCab" Grid.Row="0" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseInqCab_Click" />
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="2. Understone Pack (.cab):" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualUndCab" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseUndCab" Grid.Row="1" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseUndCab_Click" />
+
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="3. Traitor's Keep (.cab):" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualTkCab" Grid.Row="2" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseTkCab" Grid.Row="2" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseTkCab_Click" />
+
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="4. TK Licenses (.zip / .LIC):" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualTkLics" Grid.Row="3" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseTkLics" Grid.Row="3" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseTkLics_Click" />
+
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="5. package_collection_info.xmb:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualXmb" Grid.Row="4" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseXmb" Grid.Row="4" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseXmb_Click" />
+
+                                            <TextBlock Grid.Row="5" Grid.Column="0" Text="6. Coin Golf Weapons Archive:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,5" />
+                                            <TextBox x:Name="TxtManualCoinGolf" Grid.Row="5" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,5" />
+                                            <Button x:Name="BtnBrowseCoinGolf" Grid.Row="5" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="0,0,0,5" Click="BtnBrowseCoinGolf_Click" />
+
+                                            <TextBlock Grid.Row="6" Grid.Column="0" Text="7. TK Crash Fixes Archive:" VerticalAlignment="Center" FontSize="12" Margin="0,0,8,0" />
+                                            <TextBox x:Name="TxtManualTkFixes" Grid.Row="6" Grid.Column="1" IsReadOnly="True" Margin="0,0,8,0" />
+                                            <Button x:Name="BtnBrowseTkFixes" Grid.Row="6" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}" Padding="10,4" Click="BtnBrowseTkFixes_Click" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 6: GRAPHICS, ENGINE VISUAL FIXES, DXVK & RESHADE FILTERS
+                 ============================================================= -->
+            <TabItem Header="6. Graphics &amp; Visuals">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource InfoBannerStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtDetectedGpuInfo" Text="Detecting GPU &amp; monitor refresh rate..." FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                                    <TextBlock Text="Tip: Pick your preferred FPS cap below (60, 120, 180, 240, VRR Optimal, or Unlimited) — DXVK applies it cleanly and overrides XLLN's built-in 60 FPS cap." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnOpenGpuPanel" Content="GPU Panel" Style="{StaticResource SecondaryButton}" Padding="11,5" FontSize="11.5" Margin="0,0,6,0" Click="BtnOpenGpuPanel_Click" />
+                                    <Button x:Name="BtnExportNvidiaNip" Content="Export .nip..." Style="{StaticResource SecondaryButton}" Padding="11,5" FontSize="11.5" Click="BtnExportNvidiaNip_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- CARD 6A -->
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Step 6A — Display, High-Hz FPS Cap &amp; DXVK Sharpness / Anti-Flicker" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" x:Name="BtnOpenVideoOptionsFolder" Content="VideoOptions.xml Folder" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Click="BtnOpenVideoOptionsFolder_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                        <TextBlock Text="Resolution &amp; Display Mode" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,5" />
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox x:Name="CmbResolution" Grid.Column="0" Margin="0,0,8,0" SelectionChanged="CmbResolution_SelectionChanged" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                <TextBox x:Name="TxtResWidth" Width="64" />
+                                                <TextBlock Text="×" VerticalAlignment="Center" Margin="4,0" />
+                                                <TextBox x:Name="TxtResHeight" Width="64" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <RadioButton x:Name="RadDisplayBorderless" Content="Borderless (Best VRR)" IsChecked="True" Margin="0,0,14,4" Checked="GraphicsChoice_Changed" />
+                                            <RadioButton x:Name="RadDisplayFullscreen" Content="Fullscreen" Margin="0,0,14,4" Checked="GraphicsChoice_Changed" />
+                                            <RadioButton x:Name="RadDisplayWindowed" Content="Windowed" Margin="0,0,0,4" Checked="GraphicsChoice_Changed" />
+                                        </WrapPanel>
+
+                                        <CheckBox x:Name="ChkAutoBorderlessOnLaunch" Content="Persistent Smart Borderless (tracks real 'Fable 3' window all session)" IsChecked="True" Margin="0,0,0,4" ToolTip="Automatically removes window borders from the real 'Fable 3' Direct3D window (ignoring XLLN popups and respecting minimize)." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                        <CheckBox x:Name="ChkLockVideoOptionsRo" Content="Lock VideoOptions.xml Read-Only (Audio &amp; Trail still save)" Margin="0,0,0,4" ToolTip="Prevents Fable III from resetting your custom resolution/V-Sync while keeping in-game Audio &amp; Golden Trail settings editable." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                        <CheckBox x:Name="ChkAskGraphicsBeforeLaunch" Content="Prompt to confirm Graphics before launching" IsChecked="True" Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Sync Mode &amp; Target FPS Cap (DXVK — Also Unlocks XLLN 60 FPS Cap!)" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,5" />
+                                        <WrapPanel Margin="0,0,0,7">
+                                            <RadioButton x:Name="RadSyncVrr" Content="G-Sync / FreeSync" IsChecked="True" Margin="0,0,12,4" Checked="GraphicsChoice_Changed" />
+                                            <RadioButton x:Name="RadSyncOff" Content="V-Sync Off" Margin="0,0,12,4" Checked="GraphicsChoice_Changed" />
+                                            <RadioButton x:Name="RadSyncOn" Content="V-Sync On" Margin="0,0,0,4" Checked="GraphicsChoice_Changed" />
+                                        </WrapPanel>
+
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox x:Name="CmbFpsCapPreset" Grid.Column="0" Margin="0,0,8,0" SelectionChanged="CmbFpsCapPreset_SelectionChanged" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                <TextBox x:Name="TxtCustomFpsCap" Width="60" ToolTip="Custom FPS limit (0 = Unlimited)" />
+                                                <TextBlock Text="FPS" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock Text="DXVK Sharpness, Anti-Flicker &amp; In-Game Overlay" FontWeight="SemiBold" FontSize="11.5" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,4" />
+                                        <WrapPanel Margin="0,0,0,4">
+                                            <CheckBox x:Name="ChkDxvkAniso16x" Content="Force 16× Anisotropic Filtering" IsChecked="True" Margin="0,0,12,4" ToolTip="Dramatically sharpens angled ground, cobblestones, and distant hills at near-zero FPS cost." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                            <CheckBox x:Name="ChkDxvkSharpTerrainLod" Content="Sharp Terrain LOD (-0.35)" Margin="0,0,12,4" ToolTip="Optional subtle negative mipmap bias (-0.35) for extra crisp terrain and wall detail." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                            <CheckBox x:Name="ChkDxvkAntiFlickerGpl" Content="Anti-Flicker GPL Pacing" IsChecked="True" Margin="0,0,12,4" ToolTip="Enables Vulkan Graphics Pipeline Library (GPL) for smoother frame pacing and reduced shader stutter." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                            <CheckBox x:Name="ChkDxvkStrictFloat" Content="Strict Float Precision" Margin="0,0,0,4" ToolTip="Enables strict D3D9 float emulation for edge-case lighting/shader fidelity." Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <CheckBox x:Name="ChkEnableDxvkHudFps" Content="HUD: FPS (Top-Left)" Margin="0,0,12,0" Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                            <CheckBox x:Name="ChkEnableDxvkHudFrametimes" Content="HUD: Frametime Graph" Margin="0,0,12,0" Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                            <CheckBox x:Name="ChkEnableDxvkHudApi" Content="HUD: API" Checked="GraphicsChoice_Changed" Unchecked="GraphicsChoice_Changed" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Style="{StaticResource SubCardBorderStyle}" Padding="10,7" Margin="0,0,0,10">
+                                    <TextBlock x:Name="TxtDxvkStatus" Text="DXVK Status: Checking..." FontSize="12" TextWrapping="Wrap" />
+                                </Border>
+
+                                <WrapPanel>
+                                    <Button x:Name="BtnApplyAllGraphicsAndDxvk" Content="Apply Graphics, DXVK &amp; Fidelity (Recommended)" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnApplyAllGraphicsAndDxvk_Click" />
+                                    <Button x:Name="BtnSaveVideoOptionsOnly" Content="Save VideoOptions.xml Only" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnSaveVideoOptionsOnly_Click" />
+                                    <Button x:Name="BtnMakeBorderlessNow" Content="Make Running Game Borderless" Style="{StaticResource SecondaryButton}" Click="BtnMakeBorderlessNow_Click" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 6B -->
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Step 6B — Native Engine Visual Fixes (VideoOptionsConfig.xml — Optional &amp; 100% Online-Safe)" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock x:Name="TxtEngineVisualStatus" Text="Scanning VideoOptionsConfig.xml..." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnPresetEngineCrisp" Content="Recommended Crisp Fix" Style="{StaticResource SecondaryButton}" Padding="11,5" FontSize="11.5" Margin="0,0,6,0" ToolTip="Selects the 6 cleanest visual fixes (No Rim Outline, Ultra Distant Hills/LOD, No 2011 TAA Flicker, No Distant DOF Blur, Natural Color, No Motion Blur)." Click="BtnPresetEngineCrisp_Click" />
+                                        <Button x:Name="BtnRestoreVanillaEngineVisuals" Content="Restore Vanilla" Style="{StaticResource DangerButton}" Padding="11,5" FontSize="11.5" Click="BtnRestoreVanillaEngineVisuals_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <UniformGrid Columns="3" Margin="0,4,0,10">
+                                    <CheckBox x:Name="ChkEngineRemoveFresnel" Content="Remove Bright Rim Outline (Fresnel)" Margin="0,0,10,6" ToolTip="Removes the bright glowing white/cyan rim outline around Hero, NPCs, and objects (FresnelMinimumShaderDetail = 99)." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineBoostDistantHills" Content="Ultra Distant Hills, Trees &amp; LOD Boost" Margin="0,0,10,6" ToolTip="Sharply extends terrain HeightField, tree, and prop LOD distances on Ultra settings while keeping 32-bit memory safe." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineDisableTemporalAA" Content="Fix Bright Flicker (Disable 2011 TAA)" Margin="0,0,0,6" ToolTip="Disables Fable III's legacy 2-frame Temporal AA pass that causes bright-scene shimmer/flicker at high frame rates." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+
+                                    <CheckBox x:Name="ChkEngineDisableDof" Content="Clear Distant Horizons (Disable DOF)" Margin="0,0,10,6" ToolTip="Removes engine Depth-of-Field blur on distant landscapes and backgrounds." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineDisableSatMask" Content="Natural Colors (Disable Grey Filter)" Margin="0,0,10,6" ToolTip="Removes the washed-out grey desaturation mask for cleaner, richer Albion colors." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineDisableMotionBlur" Content="Disable Engine Motion Blur Pass" Margin="0,0,0,6" ToolTip="Eliminates camera smear during fast 120–240 Hz panning." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+
+                                    <CheckBox x:Name="ChkEngineDisableRadialBlur" Content="Disable Sprint / Combat Radial Blur" Margin="0,0,10,0" ToolTip="Disables edge radial blur when sprinting or casting spells." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineDisableBloom" Content="Disable Heavy Bright Bloom Glow" Margin="0,0,10,0" ToolTip="Removes heavy bright-sky / torch bloom glow." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                    <CheckBox x:Name="ChkEngineDisableSsaa" Content="Disable Legacy Engine SSAA Pass" Margin="0,0,0,0" ToolTip="Disables Fable III's heavy legacy SSAA shader pass (use ReShade SMAA or high resolution instead)." Checked="EngineVisualCheck_Changed" Unchecked="EngineVisualCheck_Changed" />
+                                </UniformGrid>
+
+                                <Button x:Name="BtnApplyEngineVisualFixes" Content="Apply Engine Visual Fixes to VideoOptionsConfig.xml" Style="{StaticResource SuccessButton}" HorizontalAlignment="Left" Click="BtnApplyEngineVisualFixes_Click" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 6C -->
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Step 6C — Visual Filters &amp; Color Enhancement Presets (ReShade v6.9.1 — 100% Online-Safe)" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock x:Name="TxtReShadeStatus" Text="Scanning ReShade status..." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="ReShade.me" Style="{StaticResource LinkChipButton}" VerticalAlignment="Center" Click="BtnOpenReShadeHome_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="CmbReShadePreset" Grid.Column="0" Margin="0,0,10,0" SelectionChanged="CmbReShadePreset_SelectionChanged">
+                                        <ComboBoxItem Content="Albion Remastered (Crisp CAS Sharpen + Rich Vibrant Colors — Recommended)" Tag="AlbionRemastered" />
+                                        <ComboBoxItem Content="Classic Fable Warmth (Fable I / II Golden Fairy-Tale Palette)" Tag="ClassicFableWarmth" />
+                                        <ComboBoxItem Content="Crisp Vanilla (Color-Accurate CAS Sharpen + SMAA + Deband Only)" Tag="CrispVanillaSharpen" />
+                                        <ComboBoxItem Content="Cinematic High-Contrast (Balanced HDR Depth — Night Safe)" Tag="CinematicHighContrast" />
+                                        <ComboBoxItem Content="Custom Imported Preset (.ini from Advanced Drawer)" Tag="CustomImported" />
+                                    </ComboBox>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Button x:Name="BtnInstallReShade" Content="Auto-Install / Update ReShade" Style="{StaticResource SuccessButton}" Margin="0,0,7,0" ToolTip="Downloads standard ReShade v6.9.1 + official shaders, scopes strictly to Fable3.exe, and sets INSERT (Menu) / SCROLL LOCK (Compare) so HOME stays free for GFWL/XLLN." Click="BtnInstallReShade_Click" />
+                                        <Button x:Name="BtnApplyReShadePresetOnly" Content="Switch Preset" Style="{StaticResource SecondaryButton}" Margin="0,0,7,0" Click="BtnApplyReShadePresetOnly_Click" />
+                                        <Button x:Name="BtnUninstallReShade" Content="1-Click Uninstall" Style="{StaticResource DangerButton}" Click="BtnUninstallReShade_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Collapsed Expander -->
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Advanced Graphics Sliders (VideoOptions.xml) &amp; Manual DXVK / ReShade Imports" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Quality presets, individual sliders, remove DXVK, or import local ReShade / preset .ini" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <WrapPanel Grid.Column="0">
+                                        <Button x:Name="BtnPresetMaxUltra" Content="Ultra Preset" Style="{StaticResource SuccessButton}" Padding="12,5" FontSize="11.5" Margin="0,0,6,4" Click="BtnPresetMaxUltra_Click" />
+                                        <Button x:Name="BtnPresetHighCrisp" Content="High Crisp (No Blur)" Style="{StaticResource SecondaryButton}" Padding="12,5" FontSize="11.5" Margin="0,0,6,4" Click="BtnPresetHighCrisp_Click" />
+                                        <Button x:Name="BtnPresetMinSafe" Content="Minimum / Safe" Style="{StaticResource SecondaryButton}" Padding="12,5" FontSize="11.5" Margin="0,0,6,4" Click="BtnPresetMinSafe_Click" />
+                                        <Button x:Name="BtnReloadVideoOptions" Content="Reload XML" Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="11.5" Margin="0,0,0,4" Click="BtnReloadVideoOptions_Click" />
+                                    </WrapPanel>
+                                    <WrapPanel Grid.Column="1">
+                                        <Button x:Name="BtnBrowseManualDxvk" Content="Import Local DXVK..." Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="11.5" Margin="0,0,6,4" Click="BtnBrowseManualDxvk_Click" />
+                                        <Button x:Name="BtnRemoveDxvk" Content="Remove DXVK (Native DX9)" Style="{StaticResource DangerButton}" Padding="10,5" FontSize="11.5" Margin="0,0,0,4" Click="BtnRemoveDxvk_Click" />
+                                    </WrapPanel>
+                                </Grid>
+
+                                <ItemsControl x:Name="IcVideoSettings" Margin="0,0,0,12">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="2" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#111722" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,8,7" ToolTip="{Binding Description}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="175" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding XmlKey}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas" />
+                                                    </StackPanel>
+
+                                                    <CheckBox Grid.Column="1" IsChecked="{Binding BoolValue, Mode=TwoWay}" Content="{Binding RawValue}" VerticalAlignment="Center">
+                                                        <CheckBox.Style>
+                                                            <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsBool}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </CheckBox.Style>
+                                                    </CheckBox>
+
+                                                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsInt}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="32" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Slider Grid.Column="0" Minimum="{Binding MinInt}" Maximum="{Binding MaxInt}" Value="{Binding IntValue, Mode=TwoWay}" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding IntValue}" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                    </Grid>
+
+                                                    <TextBox Grid.Column="1" Text="{Binding RawValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Padding="8,4" FontSize="12">
+                                                        <TextBox.Style>
+                                                            <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsFloatOrString}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBox.Style>
+                                                    </TextBox>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Border Style="{StaticResource SubCardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="Manual ReShade / Custom Preset (.ini) Fallback" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,6" />
+                                        <WrapPanel>
+                                            <Button x:Name="BtnImportCustomReShadePreset" Content="Import Custom Preset (.ini)..." Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnImportCustomReShadePreset_Click" />
+                                            <Button x:Name="BtnImportManualReShadeSetup" Content="Import Local ReShade Setup (.exe/.dll)..." Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" Click="BtnImportManualReShadeSetup_Click" />
+                                            <Button x:Name="BtnImportManualReShadeShaders" Content="Import Local Shaders (.zip)..." Style="{StaticResource SecondaryButton}" Margin="0,0,0,4" Click="BtnImportManualReShadeShaders_Click" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 7: LAN & LEGACY CO-OP (XLIVELESSNESS v1.6.2.1)
+                 ============================================================= -->
+            <TabItem Header="7. LAN &amp; Legacy">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource WarningBannerStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="LEGACY / OFFLINE GFWL &amp; MULTI-PC LAN / RADMIN VPN FAILSAFE (XLIVELESSNESS v1.6.2.1)" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource StatusWarnBrush}" />
+                                <CheckBox x:Name="ChkConfirmOwnershipLegacy" Content="I confirm I own a valid copy of Fable III (PC), understand this configures open-source XLiveLessNess v1.6.2.1 (Auto-Login ON, FPS Limit Unlocked, 100% reversible), and accept the risk." FontWeight="SemiBold" Margin="0,6,0,0" Checked="ChkConfirmOwnershipLegacy_Changed" Unchecked="ChkConfirmOwnershipLegacy_Changed" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <TextBlock Text="XLLN v1.6.2.1 Co-op Status &amp; 1-Click Auto-Setup" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                    <TextBlock x:Name="TxtLanLegacyStatus" Text="Scanning..." FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,6" />
+                                    <TextBlock Text="Automatically writes safe [XLLN-Config-Version:1.6.2.1], links all 64 Unified DLCs into XLLN (0-byte NTFS junction), detects Radmin VPN friends &amp; auto-binds peer IPs (ip:0), keeps xlive_xhv_engine_enabled = 1, and unlocks FPS (0)." FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                    <CheckBox x:Name="ChkLanIncludeUnifiedDlc" Content="Include ALL 64 Unified DLCs + New-Game Safe Coin Golf + TK Crash Fixes &amp; Dual-Profile .LICs" IsChecked="True" Margin="0,0,0,10" />
+                                    <WrapPanel>
+                                        <Button x:Name="BtnRunFullLanLegacySetup" Content="1-Click Complete LAN &amp; Legacy Setup" Style="{StaticResource SuccessButton}" Margin="0,0,8,0" Click="BtnRunFullLanLegacySetup_Click" />
+                                        <Button x:Name="BtnApplyXllnConfigOnly" Content="Update XLLN Config &amp; Unlock FPS" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnApplyXllnConfigOnly_Click" />
+                                        <Button x:Name="BtnSwitchToRealGfwl" Content="Switch Back to Official GFWL" Style="{StaticResource DangerButton}" Click="BtnSwitchToRealGfwl_Click" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                    <Button x:Name="BtnOpenXllnConfigFolder" Content="XLLN Config Folder" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Margin="0,0,0,6" Click="BtnOpenXllnConfigFolder_Click" />
+                                    <Button x:Name="BtnOpenXllnProjectPage" Content="XLiveLessNess Page" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Click="BtnOpenXllnProjectPage_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <TextBlock Text="Local PC Profile &amp; Unique Hex XUID" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Local Profile Name (Auto-filled into XLLN Player 1 + Auto-Login):" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtLanProfileName" Grid.Column="0" MaxLength="15" Margin="0,0,6,0" TextChanged="LanInput_Changed" />
+                                        <Button x:Name="BtnGenerateLanXuid" Grid.Column="1" Content="New XUID" Style="{StaticResource SecondaryButton}" Padding="10,6" Click="BtnGenerateLanXuid_Click" />
+                                    </Grid>
+                                    <TextBlock Text="Local Hex XUID (Auto-synced with XLLN save folder &amp; Official GFWL):" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                                    <Grid Margin="0,0,0,5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtLanHexXuid" Grid.Column="0" FontFamily="Consolas" FontSize="13" FontWeight="Bold" MaxLength="24" Margin="0,0,6,0" TextChanged="TxtLanHexXuid_TextChanged" />
+                                        <Button x:Name="BtnLinkLanXuidToDlc" Grid.Column="1" Content="Sync .LIC" Style="{StaticResource SuccessButton}" Padding="11,6" Click="BtnLinkLanXuidToDlc_Click" />
+                                    </Grid>
+                                    <TextBlock x:Name="TxtLanXuidValidation" Text="" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1">
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="Network Mode &amp; Adapter" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center" />
+                                        <Button Grid.Column="1" x:Name="BtnRefreshLanAdapters" Content="Refresh" Style="{StaticResource SecondaryButton}" Padding="9,3" FontSize="11" Click="BtnRefreshLanAdapters_Click" />
+                                    </Grid>
+
+                                    <WrapPanel Margin="0,0,0,7">
+                                        <RadioButton x:Name="RadLanWifi" Content="Home LAN/Wi-Fi" IsChecked="True" Margin="0,0,12,4" Checked="LanNetworkMode_Checked" />
+                                        <RadioButton x:Name="RadLanRadmin" Content="Radmin VPN (26.x)" Margin="0,0,12,4" Checked="LanNetworkMode_Checked" />
+                                        <RadioButton x:Name="RadLanDirectIp" Content="Direct IP" Margin="0,0,12,4" Checked="LanNetworkMode_Checked" />
+                                        <RadioButton x:Name="RadLanXllnHub" Content="XLLN Hub" Margin="0,0,12,4" Checked="LanNetworkMode_Checked" />
+                                        <RadioButton x:Name="RadLanSoloOffline" Content="Solo Offline" Margin="0,0,0,4" Checked="LanNetworkMode_Checked" />
+                                    </WrapPanel>
+
+                                    <ComboBox x:Name="CmbLanAdapters" Margin="0,0,0,8" SelectionChanged="CmbLanAdapters_SelectionChanged" />
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="75" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtLanBroadcastAddress" Grid.Column="0" Margin="0,0,6,0" ToolTip="Auto-filled with discovered Radmin/LAN friend IPs (e.g. 26.12.46.91:0) — leave blank if playing alone or on Home LAN Auto." TextChanged="LanInput_Changed" />
+                                        <TextBox x:Name="TxtLanBasePort" Grid.Column="1" Text="39000" Margin="0,0,6,0" ToolTip="XLLN v1.6.2.1 Base Port (default 39000)" TextChanged="LanInput_Changed" />
+                                        <Button x:Name="BtnAutoBindRadminPeers" Grid.Column="2" Content="Auto-Bind" Style="{StaticResource SecondaryButton}" Padding="10,6" FontSize="11.5" ToolTip="Scans Radmin VPN &amp; FableFixer Auto Co-op Voice for online friends and binds their IP:0 into xlln-config-1.ini automatically." Click="BtnAutoBindRadminPeers_Click" />
+                                    </Grid>
+
+                                    <TextBlock x:Name="TxtLanDiscoveredPeers" Text="Discovered Friends: Scanning Radmin VPN &amp; LAN..." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6" />
+
+                                    <CheckBox x:Name="ChkLanEnableVoice" Content="Use Built-In XLLN Game Voice (unchecked = FableFixer Auto Voice, zero double-voice)" Checked="LanVoiceSyncCheck_Changed" Unchecked="LanVoiceSyncCheck_Changed" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Multi-PC LAN Checklist &amp; Manual XLLN Import" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Import local XLiveLessNess .zip/.dll or view 4-step LAN/Radmin checklist" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+                            <StackPanel>
+                                <Button x:Name="BtnBrowseManualXlln" Content="Import Local XLiveLessNess (.zip / xlive.dll)..." Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,0,0,10" Click="BtnBrowseManualXlln_Click" />
+                                <Border Style="{StaticResource InfoBannerStyle}">
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" LineHeight="19">
+                                        1. Open <Bold>Radmin VPN</Bold> and join the same network on EACH PC — FableFixer automatically selects Radmin VPN mode, finds your friends, and binds <Bold>friendIP:0</Bold>!<LineBreak/>
+                                        2. Give EACH PC a <Bold>different Local Profile Name</Bold> (XLLN Auto-Login signs you straight in!).<LineBreak/>
+                                        3. Keep <Bold>Unified DLC</Bold> identical across all players (all 64 items installed &amp; auto-linked into XLLN, or all Vanilla).<LineBreak/>
+                                        4. Pick your <Bold>Voice Engine</Bold> on Tab 2 (FableFixer Auto Voice OR Built-In Game Voice — Mute &amp; PTT work on both!), minimize to Tray, and launch!
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 8: SAVE & HERO EDITOR
+                 ============================================================= -->
+            <TabItem Header="8. Save &amp; Hero Editor">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18,14">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Live Hero Editor &amp; Duplicate Weapon Cleaner (Works on Official GFWL &amp; XLLN Saves!)" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" />
+                                        <TextBlock x:Name="TxtScriptInjectorStatus" Text="Scanning ScriptInjector status..." FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnAutoSetupScriptInjector" Content="Auto-Setup Injector" Style="{StaticResource SuccessButton}" Margin="0,0,7,0" Click="BtnAutoSetupScriptInjector_Click" />
+                                        <Button x:Name="BtnDisarmScripts" Content="Disarm Script (Co-op Safe)" Style="{StaticResource DangerButton}" Click="BtnDisarmScripts_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Background="#18202F" BorderBrush="{StaticResource BorderGoldBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,6,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                            <TextBlock Text="1-Click Clean Duplicate Weapons Inside Older Hero Saves" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                            <WrapPanel Margin="0,5,0,0">
+                                                <CheckBox x:Name="ChkCleanDupCoinGolf" Content="Coin Golf Duplicates (Whale, Thundaraga, Kebab)" IsChecked="True" Margin="0,0,14,0" />
+                                                <CheckBox x:Name="ChkCleanDupAllWeapons" Content="All DLC Weapon Duplicates (Keep 1 Each)" IsChecked="True" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                        <Button x:Name="BtnArmDuplicateCleaner" Grid.Column="1" Content="Arm Duplicate Cleaner" Style="{StaticResource SuccessButton}" VerticalAlignment="Center" Click="BtnArmDuplicateCleaner_Click" />
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource SubCardBorderStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="Live Hero Stats, Instant Missing DLC Gifts &amp; Custom Item Spawner" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGoldHoverBrush}" Margin="0,0,0,8" />
+
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                                <TextBlock Text="Add Gold (+/-):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                                                <TextBox x:Name="TxtEditGoldDelta" Text="0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                                <TextBlock Text="Add Guild Seals (+/-):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                                                <TextBox x:Name="TxtEditGuildSeals" Text="0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                                                <TextBlock Text="Set Morality:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                                                <ComboBox x:Name="CmbEditMorality" SelectedIndex="0">
+                                                    <ComboBoxItem Content="Don't Change" Tag="" />
+                                                    <ComboBoxItem Content="Pure / Angelic (+1000)" Tag="1000" />
+                                                    <ComboBoxItem Content="Neutral (0)" Tag="0" />
+                                                    <ComboBoxItem Content="Corrupt / Evil (-1000)" Tag="-1000" />
+                                                </ComboBox>
+                                            </StackPanel>
+                                            <Button x:Name="BtnArmHeroStatsScript" Grid.Column="3" Content="Arm Hero Edit" Style="{StaticResource SuccessButton}" VerticalAlignment="Bottom" Click="BtnArmHeroStatsScript_Click" />
+                                        </Grid>
+
+                                        <CheckBox x:Name="ChkEditUnlockAllGifts" Content="Instantly add any missing DLC Weapons, Outfits &amp; Dog/Special Potions (no duplicates)" Margin="0,0,0,8" />
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox x:Name="CmbLuaCatalogItem" Grid.Column="0" Margin="0,0,8,0" />
+                                            <Button x:Name="BtnAddSingleLuaItem" Grid.Column="1" Content="Queue +1 Item" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BtnAddSingleLuaItem_Click" />
+                                            <Button x:Name="BtnRemoveSingleLuaItem" Grid.Column="2" Content="Queue -1 Item" Style="{StaticResource SecondaryButton}" Click="BtnRemoveSingleLuaItem_Click" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <WrapPanel VerticalAlignment="Center">
+                                    <TextBlock Text="On-Disk Hero Slot Inspector, Failquest Repair, Timeslip v0.8 &amp; Custom Lua Editor" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldHoverBrush}" />
+                                    <TextBlock Text="  —  Inspect/repair/clone Hero 1–12 saves, launch Timeslip editor, or edit MyScript01.lua directly" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Expander.Header>
+
+                            <StackPanel>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="135" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Inspect Profile:" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="CmbEditorProfile" Grid.Column="1" Margin="0,0,8,0" SelectionChanged="CmbEditorProfile_SelectionChanged" />
+                                    <Button Grid.Column="2" x:Name="BtnRefreshEditorSlots" Content="Refresh" Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="11.5" Click="BtnRefreshEditorSlots_Click" />
+                                </Grid>
+
+                                <ListBox x:Name="LstHeroSlots" Height="110" DisplayMemberPath="DisplayLabel" Margin="0,0,0,8" />
+
+                                <WrapPanel Margin="0,0,0,14">
+                                    <Button x:Name="BtnRepairSlotFailquest" Content="Repair Corrupt Save (Failquest)" Style="{StaticResource SuccessButton}" Margin="0,0,7,4" Click="BtnRepairSlotFailquest_Click" />
+                                    <Button x:Name="BtnCloneHeroSlot" Content="Clone Slot to Next Free Hero" Style="{StaticResource SecondaryButton}" Margin="0,0,7,4" Click="BtnCloneHeroSlot_Click" />
+                                    <Button x:Name="BtnLaunchTimeslipEditor" Content="Launch Timeslip Editor v0.8" Style="{StaticResource SecondaryButton}" Margin="0,0,7,4" Click="BtnLaunchTimeslipEditor_Click" />
+                                    <Button x:Name="BtnBrowseManualTimeslip" Content="Import Timeslip..." Style="{StaticResource SecondaryButton}" Margin="0,0,7,4" Click="BtnBrowseManualTimeslip_Click" />
+                                    <Button x:Name="BtnOpenTimeslipNexus" Content="Timeslip Nexus" Style="{StaticResource LinkChipButton}" Margin="0,0,0,4" Click="BtnOpenTimeslipNexus_Click" />
+                                </WrapPanel>
+
+                                <WrapPanel Margin="0,0,0,8">
+                                    <Button x:Name="BtnImportScriptInjector" Content="Import ScriptInjector (.zip/.bnk)..." Style="{StaticResource SecondaryButton}" Margin="0,0,7,0" Click="BtnImportScriptInjector_Click" />
+                                    <Button x:Name="BtnOpenRandomGamersInfo" Content="RandomGamers Page" Style="{StaticResource LinkChipButton}" Margin="0,0,7,0" Click="BtnOpenRandomGamersInfo_Click" />
+                                    <Button x:Name="BtnOpenScriptInjectorNexus" Content="Nexus Injector Page" Style="{StaticResource LinkChipButton}" Click="BtnOpenScriptInjectorNexus_Click" />
+                                </WrapPanel>
+
+                                <TextBlock Text="Custom Lua Script Editor (data\scripts\MyMod\MyScript01.lua):" FontSize="11.5" FontWeight="SemiBold" Margin="0,4,0,5" />
+                                <TextBox x:Name="TxtCustomLuaScript" Height="110" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontFamily="Consolas" FontSize="11.5" Margin="0,0,0,8" />
+                                <Button x:Name="BtnSaveCustomLuaScript" Content="Save Custom MyScript01.lua" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="BtnSaveCustomLuaScript_Click" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- =================================================================
+             ROW 4: QUICK LAUNCHER, ACTIVE PROFILE SWITCHER & QUICK TOOLS BAR
+             ================================================================= -->
+        <Border Grid.Row="4" Background="{StaticResource BgHeaderBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,1" Padding="16,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                    <Button x:Name="BtnQuickVideoApplet" Content="Legacy Applet" Style="{StaticResource GhostPillButton}" Margin="0,0,6,0" ToolTip="Open Lionhead's original PCVideoOptionsApplet.exe." Click="BtnQuickVideoApplet_Click" />
+                    <Button x:Name="BtnQuickSavesFolder" Content="Saves Folder" Style="{StaticResource GhostPillButton}" Margin="0,0,6,0" Click="BtnOpenSavesFolder_Click" />
+                    <Button x:Name="BtnQuickDlcFolder" Content="DLC Folder" Style="{StaticResource GhostPillButton}" Margin="0,0,6,0" Click="BtnQuickDlcFolder_Click" />
+                    <Button x:Name="BtnQuickGameFolder" Content="Game Folder" Style="{StaticResource GhostPillButton}" Click="BtnQuickGameFolder_Click" />
+                </WrapPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0">
+                    <TextBlock Text="PROFILE:" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Button x:Name="BtnQuickProfileGfwl" Content="Official GFWL" Style="{StaticResource SecondaryButton}" Padding="11,5" FontSize="11.5" Margin="0,0,6,0" ToolTip="Switch active launcher mode to Official Games for Windows LIVE Online." Click="BtnActivateGfwlProfile_Click" />
+                    <Button x:Name="BtnQuickProfileXlln" Content="XLLN / LAN" Style="{StaticResource SecondaryButton}" Padding="11,5" FontSize="11.5" ToolTip="Switch active launcher mode to XLiveLessNess v1.6.2.1 (LAN / Radmin VPN / Offline)." Click="BtnActivateXllnProfile_Click" />
+                </StackPanel>
+
+                <Button x:Name="BtnQuickLaunchGame" Grid.Column="2" Content="Launch Fable III" Style="{StaticResource SuccessButton}" Padding="20,7" FontSize="12.5" ToolTip="Clears abnormal_shutdown.tmp, links XLLN DLC junction, syncs your chosen Voice Engine cleanly, auto-binds Radmin friends, launches Fable III, and arms Persistent Smart Borderless." Click="BtnQuickLaunchGame_Click" />
+            </Grid>
+        </Border>
+
+        <!-- =================================================================
+             ROW 5: COLLAPSIBLE ACTIVITY & DIAGNOSTIC LOG DRAWER
+             ================================================================= -->
+        <Border Grid.Row="5" Background="{StaticResource BgConsoleBrush}" Padding="14,5,14,6">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="BtnToggleLogDrawer"
+                            Grid.Column="0"
+                            Content="▲ Show Activity Log"
+                            Style="{StaticResource GhostPillButton}"
+                            Foreground="{StaticResource AccentGoldBrush}"
+                            Margin="0,0,12,0"
+                            Click="BtnToggleLogDrawer_Click" />
+
+                    <TextBlock x:Name="TxtLastLogPreview"
+                               Grid.Column="1"
+                               Text="FableFixer v2.1 ready."
+                               FontFamily="Consolas"
+                               FontSize="11"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <Button x:Name="BtnCopyLog" Content="Copy" Style="{StaticResource GhostPillButton}" Margin="0,0,5,0" Click="BtnCopyLog_Click" />
+                        <Button x:Name="BtnExportLog" Content="Export..." Style="{StaticResource GhostPillButton}" Margin="0,0,5,0" Click="BtnExportLog_Click" />
+                        <Button x:Name="BtnClearLog" Content="Clear" Style="{StaticResource GhostPillButton}" Click="BtnClearLog_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="PanelLogDrawerContent" Visibility="Collapsed" Margin="0,6,0,2">
+                    <TextBox x:Name="TxtLogConsole"
+                             Height="142"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Disabled"
+                             VerticalContentAlignment="Top"
+                             FontFamily="Consolas"
+                             FontSize="11.5"
+                             Background="#070A0F"
+                             Foreground="#D6E0EE"
+                             BorderBrush="{StaticResource BorderSubtleBrush}"
+                             Padding="8,6" />
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

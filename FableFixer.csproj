@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Single-file & Windows x64 publishing defaults -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+
+    <!-- Icon & UAC Manifest -->
+    <ApplicationIcon>FableFixer.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Commercial Assembly & Product Metadata (Version 2.1) -->
+    <AssemblyName>FableFixer</AssemblyName>
+    <RootNamespace>FableFixer</RootNamespace>
+    <Title>FableFixer</Title>
+    <Product>FableFixer - Fable III Multiplayer, Auto Voice, Visual Fixes, ReShade, Graphics &amp; DLC Suite</Product>
+    <Authors>TTT</Authors>
+    <Company>TTT</Company>
+    <Copyright>Copyright © 2026 TTT</Copyright>
+    <Description>All-in-one Windows 10/11 preservation suite for Fable III (PC): GFWL v3.5.95.0, Zero-Config Automatic Multi-Peer Co-op Voice Chat &amp; System Tray Mode, Compatibility, Firewall, 4GB LAA, Hex XUID, Profile/Save Manager, Unified 64-Item DLC, Native Engine Visual Fixes (VideoOptionsConfig.xml), Online-Safe ReShade v6.9.1 Presets, High-Hz DXVK Fidelity, Persistent Smart Borderless, XLLN v1.6.2.1 Auto-Login/Unlocked FPS LAN &amp; Radmin Co-op, and Live Save &amp; Hero Editor.</Description>
+    <Version>2.1.0</Version>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <FileVersion>2.1.0.0</FileVersion>
+    <InformationalVersion>2.1</InformationalVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF Pack Resource so MainWindow and dialogs display FableFixer.ico in single-file builds -->
+    <Resource Include="FableFixer.ico" />
+
+    <!-- Embedded normally as .xmb (not .txt) directly inside the compiled single-file .exe -->
+    <EmbeddedResource Include="package_collection_info.xmb" LogicalName="FableFixer.package_collection_info.xmb" />
+
+    <!-- Optional Offline Embeds: drop any of these into the project root before building and they embed automatically -->
+    <EmbeddedResource Include="Fable 3 TK DLC lics.zip"
+                      LogicalName="FableFixer.Fable_3_TK_DLC_lics.zip"
+                      Condition="Exists('Fable 3 TK DLC lics.zip')" />
+    <EmbeddedResource Include="0009000000CFE25F.LIC"
+                      LogicalName="FableFixer.0009000000CFE25F.LIC"
+                      Condition="Exists('0009000000CFE25F.LIC')" />
+    <EmbeddedResource Include="FFFFFFFFFFFFFFFF.LIC"
+                      LogicalName="FableFixer.FFFFFFFFFFFFFFFF.LIC"
+                      Condition="Exists('FFFFFFFFFFFFFFFF.LIC')" />
+    <EmbeddedResource Include="ScriptInjector.bnk"
+                      LogicalName="FableFixer.ScriptInjector.bnk"
+                      Condition="Exists('ScriptInjector.bnk')" />
+    <EmbeddedResource Include="ScriptInjector.bnk.dat"
+                      LogicalName="FableFixer.ScriptInjector.bnk.dat"
+                      Condition="Exists('ScriptInjector.bnk.dat')" />
+    <EmbeddedResource Include="ScriptInjector.zip"
+                      LogicalName="FableFixer.ScriptInjector.zip"
+                      Condition="Exists('ScriptInjector.zip')" />
+  </ItemGroup>
+
+</Project>

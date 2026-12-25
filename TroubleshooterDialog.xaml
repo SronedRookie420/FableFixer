@@ -1,0 +1,285 @@
+<Window x:Class="FableFixer.TroubleshooterDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FableFixer v2.1 — In-Depth Co-op, Auto Voice, Visual Fixes, ReShade &amp; DLC Guide"
+        Icon="pack://application:,,,/FableFixer.ico"
+        Width="880"
+        Height="700"
+        MinWidth="740"
+        MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgBaseBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        ResizeMode="CanResizeWithGrip">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{StaticResource BgHeaderBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="20,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0"
+                       Source="pack://application:,,,/FableFixer.ico"
+                       Width="34" Height="34"
+                       Margin="0,0,12,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="Fable III Co-op, Auto Voice, Visual Fixes, ReShade &amp; DLC Guide"
+                               FontSize="16.5"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource AccentGoldBrush}" />
+                    <TextBlock x:Name="TxtVersionMeta"
+                               Text="FableFixer v2.1  •  Created by TTT"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,2,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Donate"
+                            Style="{StaticResource LinkChipButton}"
+                            Margin="0,0,8,0"
+                            Click="BtnDonate_Click" />
+                    <Button Content="More Apps"
+                            Style="{StaticResource LinkChipButton}"
+                            Click="BtnMoreApps_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Tabs -->
+        <TabControl Grid.Row="1">
+
+            <!-- =============================================================
+                 TAB 1: GFWL, AUTO VOICE CHAT, VISUAL FIXES & RESHADE
+                 ============================================================= -->
+            <TabItem Header="GFWL, Voice &amp; Visual Fixes">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18">
+                    <StackPanel>
+
+                        <Border Style="{StaticResource WarningBannerStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="PREREQUISITE: Atomic Profile Switching — Official GFWL Online vs. XLLN v1.6.2.1"
+                                           FontSize="13.5" FontWeight="Bold"
+                                           Foreground="{StaticResource StatusWarnBrush}" TextWrapping="Wrap" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,5,0,0" Foreground="{StaticResource TextPrimaryBrush}" LineHeight="20">
+                                    • <Bold>Official GFWL Online (Express Option A / Tabs 2 &amp; 4):</Bold> Requires an unused 5×5 Fable III GFWL key OR a Microsoft / Xbox Live account with Fable III already linked. Switching to or launching Official GFWL automatically disables XLLN, quarantines any fake <Bold>xlive.dll</Bold>, wakes Windows auth services (<Bold>wlidsvc</Bold>, <Bold>XblAuthManager</Bold>, <Bold>iphlpsvc</Bold>) for clean cold-boot sign-in, checks Win7+Admin flags &amp; Firewall, and syncs Dual-Profile <Bold>.LIC</Bold> licenses.<LineBreak/>
+                                    • <Bold>Legacy / Offline &amp; Multi-PC LAN / Radmin VPN (Express Option B / Tab 7):</Bold> Uses open-source <Bold>XLiveLessNess v1.6.2.1</Bold> with verified crash-free defaults: <Bold>Auto-Login ON</Bold>, <Bold>xlive_xhv_engine_enabled = 1</Bold> (prevents red-flag crash <Bold>0x00340b89</Bold>), blank <Bold>xlive_specific_network_adapter</Bold> (binds all adapters safely), <Bold>xlive_fps_limit = 0</Bold>, and base port <Bold>39000</Bold>. Existing working configs are left untouched on launch and only repaired when missing, outdated, or unsafe.<LineBreak/>
+                                    • <Bold>Standalone Gameplay:</Bold> Once fixes are applied, FableFixer does <Bold>not</Bold> need to stay running for DLC, GFWL, XLLN, Engine Visual Fixes, DXVK, or ReShade. Minimize to the <Bold>System Tray</Bold> only for optional <Bold>Auto Co-op Voice</Bold> or <Bold>Persistent Smart Borderless Fullscreen</Bold>.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="1. Zero-Config Automatic Co-op Voice Chat &amp; Native GFWL Voice Repair (Tab 2)"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" TextWrapping="Wrap" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="20">
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Layer A — Native GFWL Voice Fix (Tab 2):</Bold> Click <Bold Foreground="{StaticResource TextPrimaryBrush}">Fix Win11 Mic Privacy &amp; Voice Firewall</Bold> and check the 4-step <Bold Foreground="{StaticResource TextPrimaryBrush}">Xbox Voice Privacy Checklist</Bold>. If you use virtual mixers (SteelSeries Sonar, Sonic Studio, VoiceMeeter), open <Bold Foreground="{StaticResource TextPrimaryBrush}">Recording Devices (mmsys.cpl)</Bold> and set your physical headset mic as <Bold Foreground="{StaticResource TextPrimaryBrush}">Default Communications Device</Bold> (16-bit 44.1/48 kHz).<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Layer B — Zero-Config Automatic Multi-Peer Co-op Voice (Tab 2):</Bold> Click <Bold Foreground="{StaticResource TextPrimaryBrush}">Start Auto Co-op Voice</Bold> and minimize FableFixer to the <Bold Foreground="{StaticResource TextPrimaryBrush}">System Tray</Bold>! Automatically discovers co-op players across Home LAN / Wi-Fi / Ethernet / Radmin VPN AND passively detects Official GFWL Online &amp; Orb P2P IPv4 peers (UPnP + Firewall on UDP 27960, zero DLL hooking, zero SecuROM risk). Built-in local-IP &amp; nonce filtering ensures it only connects to real remote players, never to itself.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="2. Engine Visual Fixes, Distant Hills, Flicker &amp; Single DXVK FPS Cap (Tab 6)"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" TextWrapping="Wrap" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="20">
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Single Clean FPS Cap (Step 6A):</Bold> Pick any cap from <Bold Foreground="{StaticResource TextPrimaryBrush}">60, 90, 120, 144, 165, 180, 240, VRR Optimal, Unlimited</Bold>, or Custom. DXVK applies <Bold Foreground="{StaticResource TextPrimaryBrush}">d3d9.maxFrameRate</Bold> cleanly and overrides XLLN's built-in 60 FPS cap.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Bright Rim Outline Around Characters/Objects:</Bold> In Step 6B, check <Bold Foreground="{StaticResource TextPrimaryBrush}">Remove Bright Rim Outline (Fresnel)</Bold> and click Apply (sets <Bold Foreground="{StaticResource TextPrimaryBrush}">FresnelMinimumShaderDetail = 99</Bold> in VideoOptionsConfig.xml). Restore vanilla defaults anytime!<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Mushy Distant Hills &amp; Textures:</Bold> Enable <Bold Foreground="{StaticResource TextPrimaryBrush}">Ultra Distant Hills, Trees &amp; LOD Boost</Bold> + <Bold Foreground="{StaticResource TextPrimaryBrush}">Clear Distant Horizons (Disable DOF)</Bold> in Step 6B, plus <Bold Foreground="{StaticResource TextPrimaryBrush}">16× Anisotropic Filtering</Bold> (and optional <Bold Foreground="{StaticResource TextPrimaryBrush}">Sharp Terrain LOD -0.35</Bold>) in Step 6A.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Bright-Scene Shimmer / Flicker:</Bold> Enable <Bold Foreground="{StaticResource TextPrimaryBrush}">Disable 2011 TAA</Bold> (Step 6B) and <Bold Foreground="{StaticResource TextPrimaryBrush}">Anti-Flicker GPL Pacing</Bold> (Step 6A).
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="3. Online-Safe ReShade v6.9.1 Distinct Presets (Tab 6 — Step 6C)"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" TextWrapping="Wrap" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="20">
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">DXVK + Admin Compatible:</Bold> Automatically downloads standard <Bold Foreground="{StaticResource TextPrimaryBrush}">ReShade v6.9.1</Bold> + official shaders and deploys the 32-bit Vulkan Implicit Layer scoped strictly to <Bold Foreground="{StaticResource TextPrimaryBrush}">Fable3.exe</Bold> when DXVK is installed (or local <Bold Foreground="{StaticResource TextPrimaryBrush}">d3d9.dll</Bold> on Native DirectX 9).<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Distinct Named Preset Files:</Bold> Each preset saves to its own <Bold Foreground="{StaticResource TextPrimaryBrush}">.ini</Bold> file (<Bold Foreground="{StaticResource TextPrimaryBrush}">FableFixer_AlbionRemastered.ini</Bold>, <Bold Foreground="{StaticResource TextPrimaryBrush}">FableFixer_ClassicFableWarmth.ini</Bold>, <Bold Foreground="{StaticResource TextPrimaryBrush}">FableFixer_CrispVanilla.ini</Bold>, <Bold Foreground="{StaticResource TextPrimaryBrush}">FableFixer_CinematicHighContrast.ini</Bold>, <Bold Foreground="{StaticResource TextPrimaryBrush}">FableFixer_CustomPreset.ini</Bold>) with shadow-safe tuning so night scenes stay clear and the ReShade banner always shows the active preset.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Zero Hotkey Conflict &amp; Clean Uninstall:</Bold> Press <Bold Foreground="{StaticResource TextPrimaryBrush}">INSERT</Bold> for the ReShade menu and <Bold Foreground="{StaticResource TextPrimaryBrush}">SCROLL LOCK</Bold> for live Before/After toggle (<Bold Foreground="{StaticResource TextPrimaryBrush}">HOME</Bold> stays 100% free for GFWL / XLLN). 1-Click Uninstall removes all managed preset files without touching DXVK or other games.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <TextBlock Text="4. GFWL Sign-In Fails (Error 80151011 / 80070057 / 80151904 / Wrong Password)"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" TextWrapping="Wrap" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="20">
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">2FA &amp; 16-Character Password Limit:</Bold> Generate a 16-character Microsoft <Bold Foreground="{StaticResource TextPrimaryBrush}">App Password</Bold> and type it into the in-game GFWL password box.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Save Encryption Difference:</Bold> Official GFWL uses Windows DPAPI encryption while XLLN uses unencrypted zlib, so keep separate Heroes per mode — FableFixer keeps BOTH profiles and BOTH DLC <Bold Foreground="{StaticResource TextPrimaryBrush}">.LIC</Bold> licenses synced automatically!
+                                </TextBlock>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="Open Microsoft Account Security (App Passwords)"
+                                            Style="{StaticResource SuccessButton}"
+                                            Click="BtnOpenMicrosoftAppPassword_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 2: COMPLETE WALKTHROUGHS & WHEN ALL 64 DLC ITEMS UNLOCK
+                 ============================================================= -->
+            <TabItem Header="Walkthroughs &amp; DLC Unlocks">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18">
+                    <StackPanel>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Exact Story Timing: When Each of the 64 DLC Items &amp; Quests Unlocks In-Game"
+                                           FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="21">
+                                    • <Bold Foreground="{StaticResource AccentGoldHoverBrush}">1. Castle Escape → Dweller Camp (Bloodstone Bludgeon &amp; Gusket's Musket):</Bold> Brand-new games play 100% cleanly through the Castle Bedroom, Catacombs &amp; Guild Seal → Road to Rule (QU000_RoadToRule natively patched to <Bold Foreground="{StaticResource TextPrimaryBrush}">return true</Bold>).<LineBreak/>
+                                    • <Bold Foreground="{StaticResource AccentGoldHoverBrush}">2. Completing 'Becoming a Hero' (Brightwall / Bowerstone Market):</Bold> Coin Golf Weapons (<Bold Foreground="{StaticResource TextPrimaryBrush}">Hammer of the Whale, Thundaraga, Donna's Kebab</Bold> — strictly 1 copy each!) plus all outfits, hairstyles, dyes, tattoos, dog potions &amp; promo weapons populate your Sanctuary.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource AccentGoldHoverBrush}">3. Reaching Mistpeak Valley:</Bold> <Bold Foreground="{StaticResource TextPrimaryBrush}">Hunter's Lodge Player Home</Bold> becomes purchasable (built natively into PC Fable III).<LineBreak/>
+                                    • <Bold Foreground="{StaticResource AccentGoldHoverBrush}">4. Reaching Bowerstone Industrial:</Bold> <Bold Foreground="{StaticResource TextPrimaryBrush}">Understone Quest Pack</Bold> unlocks.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource AccentGoldHoverBrush}">5. Becoming Monarch (Throne Room):</Bold> <Bold Foreground="{StaticResource TextPrimaryBrush}">Traitor's Keep Expansion</Bold> (Clockwork Island, Ravenscar Keep, Godwin Estate + 9 quests + crash fixes) unlocks.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource StatusGoodBrush}">Note on DLC Saves:</Bold> Any Hero save created with DLC installed permanently requires DLC to load — never remove DLC to fix an existing DLC save; click <Bold Foreground="{StaticResource TextPrimaryBrush}">Install / Repair All 64 DLCs</Bold> on Tab 5 instead.
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Path A — Official Games for Windows LIVE Online Co-op"
+                                           FontSize="14.5" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="21">
+                                    1. Verify Game Folder on Tab 1 → Click <Bold Foreground="{StaticResource TextPrimaryBrush}">1-Click Express Fix All</Bold> (Top Gold Bar) → Choose <Bold Foreground="{StaticResource TextPrimaryBrush}">Option A — Official GFWL Online</Bold>.<LineBreak/>
+                                    2. Look up or paste your 16-char Hex XUID inside the wizard → FableFixer backs up saves, wakes GFWL services, installs GFWL v3.5.95.0, Win7+Admin flags, Firewall, ALL 64 Unified DLCs &amp; Dual-Profile .LICs (leaving Graphics untouched!).<LineBreak/>
+                                    3. Optionally tune <Bold Foreground="{StaticResource TextPrimaryBrush}">DXVK FPS Cap</Bold>, <Bold Foreground="{StaticResource TextPrimaryBrush}">Engine Visual Fixes</Bold> &amp; <Bold Foreground="{StaticResource TextPrimaryBrush}">ReShade v6.9.1</Bold> on Tab 6 → optionally start <Bold Foreground="{StaticResource TextPrimaryBrush}">Auto Co-op Voice</Bold> on Tab 2 &amp; minimize to Tray → Launch Fable III &amp; press <Bold Foreground="{StaticResource TextPrimaryBrush}">HOME</Bold>!
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Path B — Multi-PC Home LAN / Wi-Fi / Radmin VPN Failsafe (XLLN v1.6.2.1)"
+                                           FontSize="14.5" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="21">
+                                    1. Click <Bold Foreground="{StaticResource TextPrimaryBrush}">1-Click Express Fix All</Bold> → Choose <Bold Foreground="{StaticResource TextPrimaryBrush}">Option B — LAN / Radmin / Offline (XLLN v1.6.2.1)</Bold> on EACH PC.<LineBreak/>
+                                    2. Give EACH PC a <Bold Foreground="{StaticResource TextPrimaryBrush}">different Local Profile Username</Bold>, choose Home LAN/Wi-Fi or Radmin VPN, and let FableFixer auto-link your Local Hex XUID, keep <Bold Foreground="{StaticResource TextPrimaryBrush}">xlive_xhv_engine_enabled = 1</Bold> &amp; auto adapter binding (crash-safe), unlock FPS (<Bold Foreground="{StaticResource TextPrimaryBrush}">xlive_fps_limit = 0</Bold>), enable Auto-Login, open LAN Firewall, and install all 64 Unified DLCs.<LineBreak/>
+                                    3. Use <Bold Foreground="{StaticResource TextPrimaryBrush}">Tab 3</Bold> or the bottom Profile Bar anytime to switch atomically between Official GFWL Online &amp; XLLN/Radmin in 1 click!
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- =============================================================
+                 TAB 3: ABOUT, CREDITS & CREATOR LINKS (TTT)
+                 ============================================================= -->
+            <TabItem Header="About &amp; Credits">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="18">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="About FableFixer v2.1"
+                                           FontSize="15" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="21">
+                                    FableFixer is an all-in-one Windows 10/11 preservation, multiplayer, voice, visual enhancement, and save-editing suite for Fable III (PC), created by <Bold Foreground="{StaticResource TextPrimaryBrush}">TTT</Bold>.<LineBreak/>
+                                    Supports the Guided Express Wizard, Atomic Profile Switching with Official GFWL service wake, Zero-Config Automatic Multi-Peer Co-op Voice Chat (with self-IP loopback protection) &amp; System Tray Mode, Multi-PC LAN / Wi-Fi / Radmin VPN (crash-safe XLiveLessNess v1.6.2.1 with Auto-Login &amp; Unlocked FPS), Dual-Profile DLC .LIC persistence, all 64 Unified DLCs/Gifts/New-Game Safe Coin Golf/Crash Fixes, Native VideoOptionsConfig.xml Visual Fixes, Distinct Shadow-Safe ReShade v6.9.1 Presets, DXVK/Persistent Smart Borderless, and a dual-layer Save &amp; Live Hero Editor.
+                                </TextBlock>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button Content="Donate via PayPal (Support TTT)"
+                                            Style="{StaticResource SuccessButton}"
+                                            Margin="0,0,10,0"
+                                            Click="BtnDonate_Click" />
+                                    <Button Content="More Apps by TTT (itch.io)"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Click="BtnMoreApps_Click" />
+                                </StackPanel>
+
+                                <TextBlock x:Name="TxtLinksNote"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="0,8,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Community Preservation Resources &amp; Credits"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentGoldBrush}" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource TextSecondaryBrush}" LineHeight="21">
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Author:</Bold> TTT (Copyright © 2026 TTT)<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Fable III Steam Co-op &amp; DLC Community:</Bold> Strict-order DLC extraction, .LIC mapping, dlc2paid.bnk.dat, package_collection_info.xmb, Coin Golf Weapons &amp; Traitor's Keep Crash Fixes.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">XLiveLessNess (GlitchyScripts, LGPL-2.1):</Bold> Open-source GFWL preservation &amp; LAN/Direct-IP compatibility layer.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">DXVK Project (doitsujin/dxvk):</Bold> Vulkan D3D9 implementation for high-Hz VRR &amp; crisp texture filtering.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">ReShade (crosire) &amp; SweetFX (CeeJayDK):</Bold> Open-source post-processing engine and standard visual shaders.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">Save Editing Community:</Bold> Improved Script Injector &amp; Timeslip's Fable III Save Editor v0.8.<LineBreak/>
+                                    • <Bold Foreground="{StaticResource TextPrimaryBrush}">PCGamingWiki &amp; XUID Lookup Tools:</Bold> GFWL v3.5.95.0 preservation, cxkes.me, mcprofile.io, PlayerDB, GeyserMC.
+                                </TextBlock>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="Open Steam Co-op Guide"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Margin="0,0,10,0"
+                                            Click="BtnOpenSteamGuide_Click" />
+                                    <Button Content="Open PCGamingWiki GFWL Page"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Click="BtnOpenPcGamingWiki_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                Background="{StaticResource BgHeaderBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="18,10">
+            <Grid>
+                <TextBlock Text="Tip: Click '▲ Show Activity Log' at the bottom of the main window anytime to inspect or export your Session Log."
+                           VerticalAlignment="Center"
+                           FontSize="11.5"
+                           Foreground="{StaticResource TextMutedBrush}" />
+                <Button Content="Close"
+                        Style="{StaticResource SuccessButton}"
+                        HorizontalAlignment="Right"
+                        MinWidth="95"
+                        Click="BtnClose_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
